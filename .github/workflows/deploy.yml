@@ -3,13 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # The repo's Pages source is "Deploy from a branch", so GitHub also runs its
-  # own "pages build and deployment" on every push and it serves the raw
-  # index.html (which asks for /src/main.jsx -> 404). Run again after it, so
-  # the built site is the last deployment.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -54,5 +47,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # The repo's Pages source is "Deploy from a branch", so GitHub also runs
+      # its own build on every push and serves the raw index.html (which asks
+      # for /src/main.jsx -> 404). Wait for it to finish, then deploy the build
+      # so the built site is the last deployment.
+      - run: sleep 90
       - id: deployment
         uses: actions/deploy-pages@v4
