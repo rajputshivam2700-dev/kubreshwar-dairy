@@ -23,9 +23,14 @@ export default function ProductCard({ product }) {
       {/* Product Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F2EB]">
         <img
-          src={product.image_url}
+          src={product.image_url || '/images/hero-dairy.jpg'}
           alt={product.name}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = '/images/hero-dairy.jpg';
+          }}
           className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700 ease-out"
         />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 via-black/10 to-transparent pointer-events-none" />

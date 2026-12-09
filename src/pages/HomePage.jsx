@@ -183,7 +183,12 @@ export default function HomePage() {
                 <img
                   src={cat.image_url || CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg'}
                   alt={cat.name}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg';
+                  }}
                   className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700 ease-out"
                 />
               </div>
