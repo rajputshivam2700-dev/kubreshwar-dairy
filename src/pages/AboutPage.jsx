@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Sparkles, HeartHandshake, Droplets, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { assetUrl } from '../utils/assets';
 
 export default function AboutPage() {
   return (
@@ -23,7 +24,7 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
         <div className="rounded-3xl overflow-hidden border border-[#C89B3C]/35 shadow-xl aspect-[4/3] bg-[#F5F2EB]">
           <img
-            src="/images/ghee.jpg"
+            src={assetUrl('/images/ghee.jpg')}
             alt="Kubreshwar Dairy pure desi ghee and butter"
             className="w-full h-full object-cover"
           />

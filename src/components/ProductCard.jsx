@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ShoppingBag, ArrowRight, Minus, Plus, Sparkles, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { assetUrl } from '../utils/assets';
 
 export default function ProductCard({ product }) {
   const { addToCart, buyNow } = useCart();
@@ -23,13 +24,13 @@ export default function ProductCard({ product }) {
       {/* Product Image */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F2EB]">
         <img
-          src={product.image_url || '/images/hero-dairy.jpg'}
+          src={assetUrl(product.image_url || '/images/hero-dairy.jpg')}
           alt={product.name}
           loading="eager"
           decoding="async"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = '/images/hero-dairy.jpg';
+            e.currentTarget.src = assetUrl('/images/hero-dairy.jpg');
           }}
           className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700 ease-out"
         />

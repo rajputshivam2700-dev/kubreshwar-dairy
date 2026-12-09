@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { apiFetch } from '../utils/api';
+import { assetUrl } from '../utils/assets';
 import ProductCard from '../components/ProductCard';
 
 const CATEGORY_IMAGES = {
@@ -121,7 +122,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <div className="relative rounded-3xl overflow-hidden border-2 border-[#C89B3C]/45 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] aspect-[16/11] bg-[#185742]">
               <img
-                src="/images/hero-dairy.jpg"
+                src={assetUrl('/images/hero-dairy.jpg')}
                 alt="Kubreshwar Dairy fresh milk, desi ghee, and paneer"
                 className="w-full h-full object-cover"
               />
@@ -181,13 +182,13 @@ export default function HomePage() {
             >
               <div className="aspect-[4/3] overflow-hidden bg-[#F5F2EB]">
                 <img
-                  src={cat.image_url || CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg'}
+                  src={assetUrl(cat.image_url || CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg')}
                   alt={cat.name}
                   loading="eager"
                   decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg';
+                    e.currentTarget.src = assetUrl(CATEGORY_IMAGES[cat.slug] || '/images/hero-dairy.jpg');
                   }}
                   className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700 ease-out"
                 />
