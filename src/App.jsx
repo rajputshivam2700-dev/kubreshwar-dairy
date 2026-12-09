@@ -14,9 +14,12 @@ import ContactPage from './pages/ContactPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 
+// On GitHub Pages the app lives under /kubreshwar-dairy/, so the router needs that prefix.
+const basename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename || undefined}>
       <AuthProvider>
         <StoreProvider>
           <CartProvider>
