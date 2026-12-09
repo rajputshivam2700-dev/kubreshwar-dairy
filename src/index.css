@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-dairy-green: #0F3D2E;
+  --color-dairy-green-light: #185742;
+  --color-dairy-gold: #C89B3C;
+  --color-dairy-gold-light: #F3E5C2;
+  --color-dairy-cream: #FAF9F6;
+  --color-dairy-ink: #1C2420;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+  button:not(:disabled),
+  a[href] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer components {
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-white whitespace-nowrap
+      bg-gradient-to-r from-[#0F3D2E] via-[#144B39] to-[#1A5E48]
+      hover:from-[#134A38] hover:to-[#206F55]
+      shadow-[0_6px_18px_-4px_rgba(15,61,46,0.42)]
+      hover:shadow-[0_10px_24px_-4px_rgba(15,61,46,0.52)]
+      hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      border border-[#C89B3C]/25 cursor-pointer disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 font-bold text-[#0F3D2E] whitespace-nowrap
+      bg-gradient-to-r from-[#DFB85C] via-[#CFA242] to-[#BE8F2E]
+      hover:from-[#E8C56E] hover:to-[#C89B3C]
+      shadow-[0_6px_18px_-4px_rgba(200,155,60,0.45)]
+      hover:shadow-[0_10px_24px_-4px_rgba(200,155,60,0.55)]
+      hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      border border-[#A67C23]/30 cursor-pointer disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .btn-outline-emerald {
+    @apply inline-flex items-center justify-center gap-2 font-semibold text-[#0F3D2E] whitespace-nowrap
+      bg-white hover:bg-[#0F3D2E] hover:text-white
+      border border-[#0F3D2E]/25 hover:border-[#0F3D2E]
+      shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      cursor-pointer disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 font-bold text-white whitespace-nowrap
+      bg-gradient-to-r from-[#22C35E] to-[#19A94F]
+      hover:from-[#25D366] hover:to-[#1CB857]
+      shadow-[0_6px_18px_-4px_rgba(37,211,102,0.45)]
+      hover:shadow-[0_10px_24px_-4px_rgba(37,211,102,0.55)]
+      hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      cursor-pointer disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .card-luxury {
+    @apply bg-white rounded-2xl border border-[#0F3D2E]/10
+      shadow-[0_4px_20px_-6px_rgba(15,61,46,0.08)]
+      hover:shadow-[0_20px_40px_-12px_rgba(15,61,46,0.16)]
+      hover:border-[#C89B3C]/45 transition-all duration-300;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f1ec;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5bdb0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0F3D2E;
+}
